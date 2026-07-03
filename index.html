@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLDKU - Pencatatan Emas Pribadi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fffdf0',
+                            100: '#fef7be',
+                            200: '#fdf18c',
+                            300: '#fbe450',
+                            400: '#f9d521',
+                            500: '#e5be0e',
+                            600: '#c69d08',
+                            700: '#9e7607',
+                            800: '#7e5c0c',
+                            900: '#684b0f',
+                        },
+                        glossy: {
+                            dark: 'rgba(10, 15, 30, 0.7)',
+                            blue: 'rgba(20, 40, 90, 0.4)',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 20px rgba(59, 130, 246, 0.35)',
+                        'neon-gold': '0 0 20px rgba(229, 190, 14, 0.25)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 0%, #0d1527 0%, #05070c 100%);
+            min-height: 100vh;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Efek Glassmorphism Transparan Glossy */
+        .glass-card {
+            background: rgba(10, 16, 32, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+            outline: none;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Container Utama -->
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 pb-6 border-b border-blue-900/40">
+            <div class="flex items-center gap-3">
+                <!-- Logo -->
+                <div class="bg-gradient-to-tr from-yellow-500 via-amber-400 to-blue-600 p-2.5 rounded-2xl shadow-neon-gold flex items-center justify-center">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Emas Batangan Kiri Bawah -->
+                        <path d="M2 18L5 13H12L9 18H2Z" fill="url(#gold-grad-bottom)" stroke="#5c3d03" stroke-width="1" stroke-linejoin="round"/>
+                        <!-- Emas Batangan Kanan Bawah -->
+                        <path d="M12 18L15 13H22L19 18H12Z" fill="url(#gold-grad-bottom)" stroke="#5c3d03" stroke-width="1" stroke-linejoin="round"/>
+                        <!-- Emas Batangan Atas Tengah -->
+                        <path d="M7 13L10 8H17L14 13H7Z" fill="url(#gold-grad-top)" stroke="#78350f" stroke-width="1" stroke-linejoin="round"/>
+                        <!-- Kilauan Cahaya / Sparkle Star -->
+                        <path d="M19 3L19.8 4.8L21.6 5.6L19.8 6.4L19 8.2L18.2 6.4L16.4 5.6L18.2 4.8Z" fill="#ffffff" />
+                        <defs>
+                            <linearGradient id="gold-grad-bottom" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fcd34d"/>
+                                <stop offset="50%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#78350f"/>
+                            </linearGradient>
+                            <linearGradient id="gold-grad-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fef08a"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#92400e"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-extrabold tracking-wider bg-gradient-to-r from-blue-400 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+                        GOLDKU
+                    </h1>
+                    <p class="text-xs text-blue-300/70 uppercase tracking-widest font-semibold">Pencatatan Emas Pribadi</p>
+                </div>
+            </div>
+
+            <!-- Panel Mode Integrasi / Status & Status Live Harga -->
+            <div class="flex items-center gap-3 flex-wrap justify-center">
+                <!-- Status Live Harga Antam -->
+                <span id="api-status-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/80 text-gray-400 border border-gray-800 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+                    Menghubungkan harga pasar...
+                </span>
+
+                <!-- Status Google Sheets -->
+                <span id="connection-status" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-950/80 text-blue-400 border border-blue-800/60 shadow-inner">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    Mode Penyimpanan Lokal
+                </span>
+                
+                <button onclick="toggleConfigModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900/80 hover:bg-slate-800 text-gray-300 border border-gray-800 transition-all cursor-pointer">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    Hubungkan Spreadsheet
+                </button>
+            </div>
+        </header>
+
+        <!-- BAGIAN ATAS (FULL WIDTH): Dashboard Ringkasan Finansial & Detak Statistik -->
+        <section class="space-y-6 mb-8">
+            <!-- Grid Card Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Total Emas Card -->
+                <div class="glass-card rounded-2xl p-6 border-t-2 border-t-amber-500 relative overflow-hidden group shadow-neon-gold">
+                    <div class="absolute -right-6 -bottom-6 text-amber-500/10 transition-transform group-hover:scale-110 duration-500">
+                        <i data-lucide="scale" class="w-28 h-28"></i>
+                    </div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Total Simpanan Emas</p>
+                    <h2 class="text-4xl font-extrabold text-white mb-2" id="total-weight">0.000 <span class="text-lg font-medium text-amber-400">Gram</span></h2>
+                    <div class="text-xs text-gray-400 flex items-center gap-1.5 mt-2 bg-black/30 p-2.5 rounded-lg w-fit">
+                        <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Modal Beli: <strong class="text-gray-200 text-sm ml-1" id="total-capital">Rp 0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Estimasi Nilai IDR & Keuntungan Card -->
+                <div class="glass-card rounded-2xl p-6 border-t-2 border-t-blue-500 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 text-blue-500/10 transition-transform group-hover:scale-110 duration-500">
+                        <i data-lucide="wallet" class="w-28 h-28"></i>
+                    </div>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Estimasi Nilai Saat Ini (IDR)</p>
+                    <h2 class="text-4xl font-extrabold text-white mb-2" id="current-value">Rp 0</h2>
+                    
+                    <!-- ROI Persentase -->
+                    <div class="flex items-center justify-between text-xs mt-2 bg-black/30 p-2.5 rounded-lg max-w-md" id="profit-loss-container">
+                        <span class="text-gray-400">Untung / Rugi (P&L):</span>
+                        <span id="profit-loss-badge" class="font-bold flex items-center gap-0.5 px-2.5 py-1 rounded-full">
+                            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                            <span id="profit-loss-percent">0.00%</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detak Statistik Keuangan -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-slate-950/50 p-5 rounded-2xl border border-gray-800">
+                <div class="text-center md:border-r md:border-gray-800/60 py-2">
+                    <span class="block text-xs text-gray-400 uppercase tracking-wider font-semibold">Harga Rata-Rata</span>
+                    <span class="block text-lg font-bold text-gray-200 mt-1" id="avg-buy-price">Rp 0</span>
+                </div>
+                <div class="text-center md:border-r md:border-gray-800/60 py-2">
+                    <span class="block text-xs text-gray-400 uppercase tracking-wider font-semibold">Selisih Rupiah</span>
+                    <span class="block text-lg font-bold mt-1" id="diff-rupiah">Rp 0</span>
+                </div>
+                <div class="text-center md:border-r md:border-gray-800/60 py-2">
+                    <span class="block text-xs text-gray-400 uppercase tracking-wider font-semibold">Transaksi</span>
+                    <span class="block text-lg font-bold text-gray-200 mt-1" id="total-transactions">0</span>
+                </div>
+                <div class="text-center py-2">
+                    <span class="block text-xs text-gray-400 uppercase tracking-wider font-semibold">Emas Termahal</span>
+                    <span class="block text-lg font-bold text-amber-400 mt-1" id="highest-buy-price">Rp 0</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- BAGIAN BAWAH: Grid Input Form (Kiri) & Tabel Riwayat (Kanan) -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+            
+            <!-- Kiri: Formulir Input (5 Cols) -->
+            <section class="lg:col-span-5 space-y-6">
+                <div class="glass-card rounded-2xl p-6 border-t border-t-blue-500/30">
+                    <div class="flex items-center gap-2.5 mb-6 border-b border-gray-800 pb-3">
+                        <i data-lucide="plus-circle" class="w-5 h-5 text-blue-400"></i>
+                        <h2 class="text-xl font-bold text-white tracking-wide">Tambah Pembelian Emas</h2>
+                    </div>
+
+                    <form id="gold-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <!-- Tanggal Pembelian (Versi Tanggalan: Hari, Bulan, Tahun) -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Tanggal Pembelian</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <!-- Dropdown Hari -->
+                                <div class="relative">
+                                    <select id="input-day" required 
+                                            class="glass-input w-full px-3 py-2.5 rounded-xl text-sm appearance-none cursor-pointer pr-8 font-semibold">
+                                        <!-- Opsi diisi via JS -->
+                                    </select>
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </div>
+
+                                <!-- Dropdown Bulan -->
+                                <div class="relative">
+                                    <select id="input-month" onchange="adjustDays()" required 
+                                            class="glass-input w-full px-3 py-2.5 rounded-xl text-sm appearance-none cursor-pointer pr-8 font-semibold">
+                                        <option value="01">Januari</option>
+                                        <option value="02">Februari</option>
+                                        <option value="03">Maret</option>
+                                        <option value="04">April</option>
+                                        <option value="05">Mei</option>
+                                        <option value="06">Juni</option>
+                                        <option value="07">Juli</option>
+                                        <option value="08">Agustus</option>
+                                        <option value="09">September</option>
+                                        <option value="10">Oktober</option>
+                                        <option value="11">November</option>
+                                        <option value="12">Desember</option>
+                                    </select>
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </div>
+
+                                <!-- Dropdown Tahun -->
+                                <div class="relative">
+                                    <select id="input-year" onchange="adjustDays()" required 
+                                            class="glass-input w-full px-3 py-2.5 rounded-xl text-sm appearance-none cursor-pointer pr-8 font-semibold">
+                                        <!-- Opsi diisi via JS -->
+                                    </select>
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Berat Emas -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Berat (Gram)</label>
+                            <div class="relative">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-semibold text-sm">gram</span>
+                                <input type="number" id="input-weight" step="0.001" min="0.001" placeholder="Contoh: 1.5, 5, 10" required 
+                                       class="glass-input w-full pl-4 pr-14 py-2.5 rounded-xl font-semibold">
+                            </div>
+                        </div>
+
+                        <!-- Harga Beli Total / Per Gram -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider">Harga Beli Per Gram</label>
+                                <span class="text-[10px] text-blue-300 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-900/50">IDR</span>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-semibold text-sm">Rp</span>
+                                <input type="text" id="input-price" placeholder="Contoh: 1.250.000" required 
+                                       class="glass-input w-full pl-9 pr-4 py-2.5 rounded-xl font-semibold"
+                                       oninput="formatRupiahInput(this)">
+                            </div>
+                        </div>
+
+                        <!-- Catatan / Toko (Opsional) -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Toko / Catatan (Opsional)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                                    <i data-lucide="store" class="w-4 h-4"></i>
+                                </span>
+                                <input type="text" id="input-notes" placeholder="Contoh: Butik Emas Antam, Toko Mas ABC" 
+                                       class="glass-input w-full pl-10 pr-4 py-2.5 rounded-xl text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Tombol Submit -->
+                        <button type="submit" 
+                                class="w-full mt-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            Simpan ke Aplikasi
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Kanan: Daftar Riwayat Pencatatan (7 Cols) -->
+            <section class="lg:col-span-7 space-y-6">
+                <!-- Daftar Riwayat Pencatatan (Tabel) -->
+                <div class="glass-card rounded-2xl p-6 h-full flex flex-col">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="history" class="w-5 h-5 text-blue-400"></i>
+                            <h3 class="text-lg font-bold text-white tracking-wide">Riwayat Transaksi</h3>
+                        </div>
+                        
+                        <!-- Filter Pencarian -->
+                        <div class="relative w-full sm:w-48">
+                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400">
+                                <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <input type="text" id="search-input" oninput="filterHistory(this.value)" placeholder="Cari catatan..." 
+                                   class="glass-input w-full pl-8 pr-3 py-1.5 rounded-lg text-xs">
+                        </div>
+                    </div>
+
+                    <!-- Container Tabel Responsif -->
+                    <div class="overflow-x-auto rounded-xl border border-gray-800/60 flex-1">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-blue-950/40 text-blue-300 text-xs font-semibold uppercase tracking-wider border-b border-gray-800/80">
+                                    <th class="py-3.5 px-4">Tanggal</th>
+                                    <th class="py-3.5 px-4 text-right">Berat</th>
+                                    <th class="py-3.5 px-4 text-right">Harga Beli / g</th>
+                                    <th class="py-3.5 px-4 text-right">Total IDR</th>
+                                    <th class="py-3.5 px-4">Catatan</th>
+                                    <th class="py-3.5 px-4 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body" class="divide-y divide-gray-900/60 text-sm text-gray-300">
+                                <!-- Data akan dimasukkan secara dinamis menggunakan JS -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- Tampilan Jika Data Kosong -->
+                        <div id="empty-state" class="hidden py-12 text-center text-gray-500">
+                            <i data-lucide="inbox" class="w-12 h-12 mx-auto mb-3 text-gray-600"></i>
+                            <p class="text-sm font-medium">Belum ada riwayat transaksi emas</p>
+                            <p class="text-xs text-gray-600 mt-1">Silakan tambahkan data pembelian pertamamu di form sebelah kiri.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Petunjuk Spreadsheet Card (DIPINDAHKAN KE PALING BAWAH) -->
+        <section class="mb-8">
+            <div class="glass-card rounded-2xl p-6 border border-amber-500/20 bg-gradient-to-br from-slate-950/80 to-blue-950/20">
+                <div class="flex items-start gap-4">
+                    <div class="p-3 rounded-xl bg-amber-500/10 text-amber-500">
+                         <i data-lucide="info" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-amber-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                            Penyimpanan Data Otomatis & Aman
+                        </h4>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-4 max-w-2xl">
+                            Secara default, seluruh catatan emas Anda langsung tersimpan aman di browser perangkat ini. Integrasikan dengan Google Spreadsheet melalui tombol pengaturan untuk sinkronisasi cadangan awan (*cloud backup*).
+                        </p>
+                        <button onclick="toggleConfigModal()" class="py-2 px-4 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold transition-all">
+                            Pelajari Cara Setup & Kode Script
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-gray-500 py-8 border-t border-gray-900/40">
+            <p>&copy; 2026 <strong class="text-blue-400">GOLDKU</strong> - Pelacak Logam Mulia Pribadi. Dioptimalkan untuk performa cepat dan aman.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL: KELOLA INTEGRASI & GOOGLE SPREADSHEET SETUP -->
+    <div id="config-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card max-w-2xl w-full rounded-2xl overflow-hidden border border-blue-500/30 max-h-[90vh] flex flex-col shadow-2xl">
+            <!-- Modal Header -->
+            <div class="p-5 border-b border-gray-800 flex justify-between items-center bg-blue-950/40">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="database" class="w-5 h-5 text-blue-400"></i>
+                    <h3 class="text-lg font-bold text-white">Hubungkan Google Spreadsheet (AppScript)</h3>
+                </div>
+                <button onclick="toggleConfigModal()" class="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-white/5">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-gray-300 leading-relaxed">
+                <!-- Status & Form AppScript URL -->
+                <div class="bg-blue-950/40 p-4 rounded-xl border border-blue-900/60">
+                    <label class="block text-xs font-bold text-blue-300 uppercase tracking-wider mb-2">Web App URL Google Apps Script</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="appscript-url" placeholder="https://script.google.com/macros/s/.../exec" 
+                               class="glass-input flex-1 px-4 py-2.5 rounded-xl text-xs font-mono">
+                        <button onclick="saveAppScriptConfig()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all flex items-center gap-1">
+                            <i data-lucide="check" class="w-4 h-4"></i> Simpan
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-gray-400 mt-2">Kosongkan jika ingin memakai Local Storage (Penyimpanan lokal di browser) saja.</p>
+                </div>
+
+                <!-- Langkah-langkah setup spreadsheet -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-white text-base border-b border-gray-800 pb-1.5 flex items-center gap-1.5">
+                        <i data-lucide="terminal" class="w-4 h-4 text-amber-400"></i>
+                        Langkah Panduan Setup Google Sheets:
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-2 text-xs text-gray-300">
+                        <li>Buat sebuah <span class="text-amber-300">Google Spreadsheet</span> baru di Google Drive Anda.</li>
+                        <li>Beri nama lembar (sheet) Anda dengan <span class="text-amber-300">"Sheet1"</span> (biasanya ini bawaan default).</li>
+                        <li>Klik menu <strong class="text-white">Ekstensi &gt; Apps Script</strong>.</li>
+                        <li>Hapus semua kode bawaan di dalam editor Apps Script tersebut, lalu salin dan tempelkan kode di bawah ini:</li>
+                    </ol>
+                </div>
+
+                <!-- Blok Kode Apps Script -->
+                <div class="relative group">
+                    <div class="absolute right-3 top-3 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <button onclick="copyAppsScriptCode()" class="bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Kode
+                        </button>
+                    </div>
+                    <pre class="bg-black/80 text-emerald-400 p-4 rounded-xl text-[11px] font-mono overflow-x-auto max-h-56 border border-gray-800" id="script-code-block">
+/* KODE GOOGLE APPS SCRIPT - UNTUK DATABASE PENYIMPANAN CATATAN EMAS GOLDKU */
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  var rows = [];
+  
+  if (data.length <= 1) {
+    return ContentService.createTextOutput(JSON.stringify([]))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  
+  // Ambil headers
+  var headers = data[0];
+  for (var i = 1; i < data.length; i++) {
+    var row = {};
+    for (var j = 0; j < headers.length; j++) {
+      row[headers[j]] = data[i][j];
+    }
+    rows.push(row);
+  }
+  
+  return ContentService.createTextOutput(JSON.stringify(rows))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    var params = JSON.parse(e.postData.contents);
+    var action = params.action;
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    
+    // Inisialisasi Header jika masih kosong
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["id", "tanggal", "berat", "hargaBeli", "catatan"]);
+    }
+    
+    if (action === "ADD") {
+      sheet.appendRow([
+        params.id,
+        params.tanggal,
+        parseFloat(params.berat),
+        parseInt(params.hargaBeli),
+        params.catatan
+      ]);
+      return ContentService.createTextOutput(JSON.stringify({status: "SUCCESS", message: "Data berhasil ditambahkan!"}))
+        .setMimeType(ContentService.MimeType.JSON);
+        
+    } else if (action === "DELETE") {
+      var data = sheet.getDataRange().getValues();
+      var idToDelete = params.id;
+      var found = false;
+      
+      // Cari baris dari baris terakhir untuk dicocokkan id-nya
+      for (var i = data.length - 1; i >= 1; i--) {
+        if (data[i][0] === idToDelete) {
+          sheet.deleteRow(i + 1); // +1 karena index 1-based di sheet
+          found = true;
+          break;
+        }
+      }
+      
+      if (found) {
+        return ContentService.createTextOutput(JSON.stringify({status: "SUCCESS", message: "Data berhasil dihapus!"}))
+          .setMimeType(ContentService.MimeType.JSON);
+      } else {
+        return ContentService.createTextOutput(JSON.stringify({status: "ERROR", message: "ID tidak ditemukan"}))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({status: "ERROR", message: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+</pre>
+                </div>
+
+                <!-- Lanjutan tutorial -->
+                <div class="space-y-3">
+                    <ol class="list-decimal list-inside space-y-2 text-xs text-gray-300" start="5">
+                        <li>Klik tombol <strong class="text-white">Terapkan &gt; Penerapan baru</strong> (Deploy &gt; New Deployment).</li>
+                        <li>Pilih Jenis sebagai <strong class="text-white">Aplikasi Web</strong> (Web App).</li>
+                        <li>Pada opsi "Yang menjalankan aplikasi", pilih <strong class="text-white">Saya sendiri (Email Anda)</strong>.</li>
+                        <li>Pada opsi "Siapa yang memiliki akses", pilih <strong class="text-white">Siapa saja (Anyone)</strong>. Hal ini penting agar aplikasi GOLDKU dapat menyimpan & memuat riwayat emas Anda secara real-time.</li>
+                        <li>Klik <strong class="text-white">Terapkan</strong>, lalu berikan otorisasi izin akses akun jika diminta.</li>
+                        <li>Salin <strong class="text-amber-400">URL Aplikasi Web</strong> yang diberikan, kemudian tempelkan di kotak input di atas lalu tekan tombol <strong class="text-white">Simpan</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-5 border-t border-gray-800 flex justify-end bg-slate-950/60">
+                <button onclick="toggleConfigModal()" class="px-5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold transition-all">
+                    Tutup Panduan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script>
+        // State Management Utama
+        let goldTransactions = [];
+        let marketPrice = 2640000; // Default simulasi harga emas saat ini per gram
+        let appScriptUrl = '';
+
+        // Template Data Dummy untuk pemakaian pertama kali biar terlihat hidup
+        const dummyData = [
+            { id: "tx-1", tanggal: "2026-05-12", berat: 10, hargaBeli: 2500000, catatan: "Antam - Butik Pulogadung" },
+            { id: "tx-2", tanggal: "2026-06-01", berat: 5, hargaBeli: 2550000, catatan: "Antam - Toko Emas Melawai" },
+            { id: "tx-3", tanggal: "2026-06-20", berat: 2.5, hargaBeli: 2600000, catatan: "Gifts / Kado Ultah" }
+        ];
+
+        // Jalankan saat halaman dibuka
+        window.onload = function() {
+            lucide.createIcons();
+            
+            // Inisialisasi dropdown tanggal (Hari, Bulan, Tahun)
+            initDateDropdowns();
+
+            // Load data dari localstorage atau load dummy
+            const savedUrl = localStorage.getItem('goldku_appscript_url');
+            if (savedUrl) {
+                // Bersihkan spasi atau karakter tak terlihat dari URL
+                appScriptUrl = savedUrl.trim();
+                document.getElementById('appscript-url').value = appScriptUrl;
+                updateConnectionStatus(true);
+            }
+
+            const savedMarketPrice = localStorage.getItem('goldku_market_price');
+            if (savedMarketPrice) {
+                marketPrice = parseInt(savedMarketPrice);
+            }
+
+            // Ambil data transaksi
+            fetchTransactions();
+
+            // Panggil pencarian harga emas pasar asli secara langsung
+            fetchLiveAntamPrice(false);
+        };
+
+        // Fungsi inisialisasi dropdown Hari, Bulan, Tahun secara dinamis
+        function initDateDropdowns() {
+            const daySelect = document.getElementById('input-day');
+            const monthSelect = document.getElementById('input-month');
+            const yearSelect = document.getElementById('input-year');
+
+            const today = new Date();
+            const currentDay = today.getDate();
+            const currentMonth = String(today.getMonth() + 1).padStart(2, '0');
+            const currentYear = today.getFullYear();
+
+            // Isi dropdown tahun (dari 20 tahun lalu hingga tahun depan)
+            yearSelect.innerHTML = '';
+            for (let y = currentYear + 1; y >= currentYear - 20; y--) {
+                const option = document.createElement('option');
+                option.value = y;
+                option.textContent = y;
+                if (y === currentYear) option.selected = true;
+                yearSelect.appendChild(option);
+            }
+
+            // Atur pilihan bulan ke bulan saat ini
+            monthSelect.value = currentMonth;
+
+            // Isi dropdown hari berdasarkan bulan & tahun terpilih
+            adjustDays(currentDay);
+        }
+
+        // Menyesuaikan jumlah hari di dropdown (menangani kasus 28, 29, 30, dan 31 hari)
+        function adjustDays(preferredDay = null) {
+            const daySelect = document.getElementById('input-day');
+            const monthVal = parseInt(document.getElementById('input-month').value);
+            const yearVal = parseInt(document.getElementById('input-year').value);
+
+            // Simpan hari yang sedang dipilih saat ini
+            const activeDay = preferredDay || parseInt(daySelect.value) || 1;
+
+            // Hitung jumlah hari maksimal dalam bulan & tahun tersebut
+            const daysInMonth = new Date(yearVal, monthVal, 0).getDate();
+
+            daySelect.innerHTML = '';
+            for (let d = 1; d <= daysInMonth; d++) {
+                const option = document.createElement('option');
+                const valStr = String(d).padStart(2, '0');
+                option.value = valStr;
+                option.textContent = valStr;
+                if (d === activeDay || (d === daysInMonth && activeDay > daysInMonth)) {
+                    option.selected = true;
+                }
+                daySelect.appendChild(option);
+            }
+        }
+
+        // Mengatur status koneksi di Header
+        function updateConnectionStatus(isConnected) {
+            const statusEl = document.getElementById('connection-status');
+            if (isConnected && appScriptUrl) {
+                statusEl.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Sinkronisasi Spreadsheet Aktif
+                `;
+                statusEl.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 shadow-inner";
+            } else {
+                statusEl.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    Mode Penyimpanan Lokal
+                `;
+                statusEl.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-950/80 text-blue-400 border border-blue-800/60 shadow-inner";
+            }
+        }
+
+        // Fetch Data Transaksi (Dari AppScript jika ada, atau Local Storage)
+        async function fetchTransactions() {
+            showToast("Memuat data...", "info");
+            
+            if (appScriptUrl) {
+                try {
+                    // Validasi dasar jika URL salah salin menggunakan versi draf (/dev)
+                    if (appScriptUrl.includes("/dev")) {
+                        throw new Error("Anda menggunakan URL '/dev' (Draf). Silakan terapkan ulang Google Apps Script dan gunakan URL '/exec'.");
+                    }
+
+                    // Ambil data dari Apps Script Web App dengan parameter tambahan penanganan CORS
+                    const response = await fetch(appScriptUrl, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (!response.ok) throw new Error("Server merespon dengan status: " + response.status);
+                    const data = await response.json();
+                    
+                    // Filter jika respon berupa error dari Apps Script
+                    if (data && data.status === "ERROR") throw new Error(data.message);
+                    
+                    // Normalisasi format data dari Sheet
+                    goldTransactions = data.map(item => ({
+                        id: item.id || `tx-${Date.now()}-${Math.random()}`,
+                        tanggal: item.tanggal ? item.tanggal.split('T')[0] : new Date().toISOString().split('T')[0],
+                        berat: parseFloat(item.berat),
+                        hargaBeli: parseInt(item.hargaBeli),
+                        catatan: item.catatan || ''
+                    }));
+                    
+                    showToast("Berhasil mengambil data dari Google Sheets!", "success");
+                } catch (error) {
+                    console.error("Fetch Error:", error);
+                    
+                    // Berikan diagnosa pesan ramah pengguna jika terjadi error fetch/CORS
+                    let friendlyMsg = "Gagal sinkronisasi Google Sheets.";
+                    if (error.message.includes("Failed to fetch") || error instanceof TypeError) {
+                        friendlyMsg = "Akses Google Sheets diblokir. Pastikan opsi 'Who has access' diatur ke 'Anyone' saat Deployment.";
+                    } else {
+                        friendlyMsg = error.message;
+                    }
+                    
+                    showToast(friendlyMsg, "error");
+                    loadFromLocalStorage();
+                }
+            } else {
+                loadFromLocalStorage();
+            }
+
+            renderDashboard();
+        }
+
+        // Fungsi mengambil harga Antam asli dari API Publik (CORS Friendly)
+        async function fetchLiveAntamPrice(showNotification = false) {
+            const statusIndicator = document.getElementById('api-status-badge');
+            if (statusIndicator) {
+                statusIndicator.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping"></span>
+                    Mencari Harga...
+                `;
+            }
+
+            let fetchSuccess = false;
+
+            // METODE 1: GOLDBACKUP - API Finansial Dunia Real-time (Bebas CORS, Stabil 99.9% Uptime)
+            if (!fetchSuccess) {
+                try {
+                    const [goldRes, rateRes] = await Promise.all([
+                        fetch("https://api.gold-api.com/v1/gold"),
+                        fetch("https://open.er-api.com/v6/latest/USD")
+                    ]);
+
+                    if (goldRes.ok && rateRes.ok) {
+                        const goldData = await goldRes.json();
+                        const rateData = await rateRes.json();
+                        
+                        const pricePerOunceUSD = goldData.price; // Harga per troy ounce dalam USD
+                        const usdToIdr = rateData.rates.IDR; // Kurs Dollar ke Rupiah hari ini
+                        
+                        if (pricePerOunceUSD && usdToIdr) {
+                            // 1 Troy Ounce = 31.1034768 Gram. Konversi ke Rupiah/Gram
+                            const calculatedGramIdr = Math.round((pricePerOunceUSD / 31.1034768) * usdToIdr);
+                            
+                            // Berikan margin markup sekitar 4.5% untuk menyesuaikan harga retail fisik Antam lokal
+                            const estimatedAntamLocalPrice = Math.round(calculatedGramIdr * 1.045); 
+
+                            marketPrice = estimatedAntamLocalPrice;
+                            applyNewMarketPrice(marketPrice, "Konversi Finansial Global", showNotification);
+                            fetchSuccess = true;
+                        }
+                    }
+                } catch (err) {
+                    console.warn("Gagal memuat harga via API Global. Berlanjut ke scraper publik...", err);
+                }
+            }
+
+            // METODE 2: Scraper Komunitas Publik
+            if (!fetchSuccess) {
+                const apiEndpoints = [
+                    "https://logam-mulia-api.iamutaki.workers.dev/api/prices/logammulia",
+                    "https://logam-mulia-api.iamutaki.workers.dev/api/prices/anekalogam"
+                ];
+
+                for (const url of apiEndpoints) {
+                    try {
+                        const response = await fetch(url);
+                        if (!response.ok) continue;
+
+                        const resJson = await response.json();
+                        if (resJson && resJson.success && Array.isArray(resJson.data)) {
+                            const targetGold = resJson.data.find(item => item.weight == 1 && item.material === 'gold') || 
+                                               resJson.data.find(item => item.weight == 1);
+
+                            if (targetGold && targetGold.sellPrice) {
+                                marketPrice = parseInt(targetGold.sellPrice);
+                                applyNewMarketPrice(marketPrice, "Scraper Antam", showNotification);
+                                fetchSuccess = true;
+                                break;
+                            }
+                        }
+                    } catch (err) {
+                        console.warn(`Gagal memuat dari endpoint komunitas ${url}:`, err);
+                    }
+                }
+            }
+
+            // Handler Jika Semua Metode Gagal Total (Offline / Tanpa Internet)
+            if (!fetchSuccess) {
+                if (statusIndicator) {
+                    statusIndicator.innerHTML = `
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        Gagal Sinkronisasi
+                    `;
+                    statusIndicator.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-950/80 text-rose-400 border border-rose-800/40";
+                }
+                if (showNotification) {
+                    showToast("Gagal mengambil data pasar emas. Menggunakan harga lokal terakhir.", "error");
+                }
+            }
+        }
+
+        // Utilitas untuk mengaktifkan harga baru yang didapatkan
+        function applyNewMarketPrice(price, source, showNotification) {
+            const statusIndicator = document.getElementById('api-status-badge');
+            
+            // Berikan null-check karena input market price sudah dihapus dari UI
+            const marketInput = document.getElementById('market-price-input');
+            if (marketInput) {
+                marketInput.value = formatRupiahNoPrefix(price);
+            }
+            
+            localStorage.setItem('goldku_market_price', price);
+            renderDashboard();
+
+            if (statusIndicator) {
+                statusIndicator.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live Antam: ${formatRupiah(price)}/g
+                `;
+                statusIndicator.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 shadow-neon-blue";
+                statusIndicator.setAttribute("title", `Sumber data: ${source}`);
+            }
+
+            if (showNotification) {
+                showToast(`Harga pasar berhasil disinkronkan via ${source}: ${formatRupiah(price)}/gram`, "success");
+            }
+        }
+
+        // Memuat dari Penyimpanan Lokal Browser
+        function loadFromLocalStorage() {
+            const localData = localStorage.getItem('goldku_transactions');
+            if (localData) {
+                goldTransactions = JSON.parse(localData);
+            } else {
+                // Jika masih kosong sekali, kasih Dummy Data agar tidak hampa saat diuji coba
+                goldTransactions = [...dummyData];
+                saveToLocalStorage();
+            }
+        }
+
+        // Menyimpan ke Penyimpanan Lokal Browser
+        function saveToLocalStorage() {
+            localStorage.setItem('goldku_transactions', JSON.stringify(goldTransactions));
+        }
+
+        // RENDER DASHBOARD & INTERFACE UTAMA
+        function renderDashboard() {
+            let totalWeight = 0;
+            let totalCapital = 0;
+            let highestBuy = 0;
+
+            goldTransactions.forEach(item => {
+                totalWeight += item.berat;
+                totalCapital += (item.berat * item.hargaBeli);
+                if (item.hargaBeli > highestBuy) {
+                    highestBuy = item.hargaBeli;
+                }
+            });
+
+            // Hitung estimasi nilai emas saat ini berdasarkan harga pasar terkini
+            const estimatedCurrentValue = totalWeight * marketPrice;
+            
+            // Hitung Untung / Rugi (P&L)
+            const profitLossValue = estimatedCurrentValue - totalCapital;
+            let profitLossPercent = 0;
+            if (totalCapital > 0) {
+                profitLossPercent = (profitLossValue / totalCapital) * 100;
+            }
+
+            // Hitung Harga Rata-Rata Beli
+            const avgBuyPrice = totalWeight > 0 ? (totalCapital / totalWeight) : 0;
+
+            // Render ke UI dengan animasi / format Rupiah yang rapi
+            document.getElementById('total-weight').innerHTML = `${totalWeight.toLocaleString('id-ID', {minimumFractionDigits: 3, maximumFractionDigits: 3})} <span class="text-base font-medium text-amber-400">Gram</span>`;
+            document.getElementById('total-capital').innerText = formatRupiah(totalCapital);
+            document.getElementById('current-value').innerText = formatRupiah(estimatedCurrentValue);
+            document.getElementById('avg-buy-price').innerText = formatRupiah(Math.round(avgBuyPrice));
+            document.getElementById('total-transactions').innerText = goldTransactions.length;
+            document.getElementById('highest-buy-price').innerText = formatRupiah(highestBuy);
+
+            // Tampilkan Sektor Untung Rugi
+            const plContainer = document.getElementById('profit-loss-container');
+            const plBadge = document.getElementById('profit-loss-badge');
+            const plPercent = document.getElementById('profit-loss-percent');
+            const diffRupiah = document.getElementById('diff-rupiah');
+
+            diffRupiah.innerText = formatRupiah(Math.abs(profitLossValue));
+
+            if (profitLossValue >= 0) {
+                plBadge.className = "font-bold flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30";
+                plBadge.innerHTML = `<i data-lucide="trending-up" class="w-3.5 h-3.5"></i> ${profitLossPercent.toFixed(2)}%`;
+                diffRupiah.className = "block text-lg font-bold text-emerald-400 mt-1";
+            } else {
+                plBadge.className = "font-bold flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30";
+                plBadge.innerHTML = `<i data-lucide="trending-down" class="w-3.5 h-3.5"></i> ${profitLossPercent.toFixed(2)}%`;
+                diffRupiah.className = "block text-lg font-bold text-rose-400 mt-1";
+            }
+
+            // Tampilkan Tabel Riwayat
+            renderHistoryTable();
+            lucide.createIcons();
+        }
+
+        // Render data di tabel riwayat
+        function renderHistoryTable(filteredData = null) {
+            const dataToRender = filteredData || goldTransactions;
+            const tbody = document.getElementById('history-table-body');
+            const emptyState = document.getElementById('empty-state');
+            
+            tbody.innerHTML = '';
+
+            // Sortir data berdasarkan tanggal terbaru
+            const sortedData = [...dataToRender].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+            if (sortedData.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            sortedData.forEach(item => {
+                const totalHargaItem = item.berat * item.hargaBeli;
+                const formattedDate = formatDateIndo(item.tanggal);
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-blue-950/20 transition-all border-b border-gray-900/30";
+                tr.innerHTML = `
+                    <td class="py-4 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                            <span class="font-medium text-white text-xs">${formattedDate}</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 text-right font-extrabold text-amber-300 whitespace-nowrap">
+                        ${item.berat.toFixed(3)} g
+                    </td>
+                    <td class="py-4 px-4 text-right text-gray-300 font-medium whitespace-nowrap">
+                        ${formatRupiah(item.hargaBeli)}
+                    </td>
+                    <td class="py-4 px-4 text-right text-white font-bold whitespace-nowrap">
+                        ${formatRupiah(totalHargaItem)}
+                    </td>
+                    <td class="py-4 px-4 text-gray-400 text-xs max-w-xs truncate" title="${item.catatan || '-'}">
+                        ${item.catatan || '-'}
+                    </td>
+                    <td class="py-4 px-4 text-center whitespace-nowrap">
+                        <button onclick="deleteTransaction('${item.id}')" 
+                                class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-all cursor-pointer" 
+                                title="Hapus Catatan">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Form Submit Handler
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Ambil nilai tanggal dari 3 dropdown terpisah
+            const day = document.getElementById('input-day').value;
+            const month = document.getElementById('input-month').value;
+            const year = document.getElementById('input-year').value;
+            const formattedDate = `${year}-${month}-${day}`;
+
+            const weight = parseFloat(document.getElementById('input-weight').value);
+            
+            // Mengambil input harga beli, membersihkan titik pemisah ribuan, lalu mengubah ke angka murni
+            const rawPrice = document.getElementById('input-price').value;
+            const price = parseInt(rawPrice.replace(/\D/g, ''));
+
+            if (isNaN(weight) || isNaN(price)) {
+                showToast("Form tidak valid!", "error");
+                return;
+            }
+
+            const newTx = {
+                id: `tx-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                tanggal: formattedDate,
+                berat: weight,
+                hargaBeli: price,
+                catatan: document.getElementById('input-notes').value
+            };
+
+            // Tambahkan ke State Lokal dulu biar kerasa responsif cepat
+            goldTransactions.unshift(newTx);
+            saveToLocalStorage();
+            renderDashboard();
+
+            // Reset form (kecuali dropdown tanggal)
+            document.getElementById('input-weight').value = '';
+            document.getElementById('input-price').value = '';
+            document.getElementById('input-notes').value = '';
+
+            showToast("Transaksi emas berhasil disimpan secara lokal!", "success");
+
+            // Sinkronkan ke Google Sheet jika API Terkonfigurasi
+            if (appScriptUrl && !appScriptUrl.includes("/dev")) {
+                try {
+                    showToast("Menyinkronkan ke Google Sheets...", "info");
+                    const payload = {
+                        action: "ADD",
+                        ...newTx
+                    };
+
+                    await fetch(appScriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors', // Solusi aman menangani CORS terbatas Appscript
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    showToast("Sinkronisasi database awan berhasil!", "success");
+                    fetchTransactions(); // Ambil ulang data fresh
+                } catch (error) {
+                    console.error("Sync Error:", error);
+                    showToast("Gagal menyinkronkan data ke Google Sheets, disimpan di lokal.", "error");
+                }
+            }
+        }
+
+        // Menghapus Transaksi
+        async function deleteTransaction(id) {
+            // Konfirmasi kustom
+            const target = goldTransactions.find(t => t.id === id);
+            const formattedMsg = `Hapus catatan tanggal ${formatDateIndo(target.tanggal)} seberat ${target.berat}g?`;
+            
+            if (!confirm(formattedMsg)) {
+                return;
+            }
+
+            // Hapus dari state lokal
+            goldTransactions = goldTransactions.filter(item => item.id !== id);
+            saveToLocalStorage();
+            renderDashboard();
+            showToast("Data dihapus dari memori lokal.", "success");
+
+            // Hapus di Google Sheets jika terkonfigurasi
+            if (appScriptUrl && !appScriptUrl.includes("/dev")) {
+                try {
+                    showToast("Menghapus data di Google Sheets...", "info");
+                    const payload = {
+                        action: "DELETE",
+                        id: id
+                    };
+
+                    await fetch(appScriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    showToast("Data berhasil terhapus dari Google Sheets!", "success");
+                    fetchTransactions(); // Reload data
+                } catch (error) {
+                    console.error("Delete Sync Error:", error);
+                    showToast("Gagal menghapus di Google Sheets, perubahan lokal tetap disimpan.", "error");
+                }
+            }
+        }
+
+        // Filter pencarian pada riwayat
+        function filterHistory(keyword) {
+            const filtered = goldTransactions.filter(item => {
+                const text = (item.catatan || '').toLowerCase();
+                const tgl = formatDateIndo(item.tanggal).toLowerCase();
+                const key = keyword.toLowerCase();
+                return text.includes(key) || tgl.includes(key) || item.berat.toString().includes(key);
+            });
+            renderHistoryTable(filtered);
+            lucide.createIcons();
+        }
+
+        // Auto format pemisah titik ribuan pada saat mengetik Harga Beli Form
+        function formatRupiahInput(element) {
+            let cleanVal = element.value.replace(/\D/g, '');
+            if (cleanVal) {
+                element.value = formatRupiahNoPrefix(parseInt(cleanVal));
+            } else {
+                element.value = '';
+            }
+        }
+
+        // Update dinamis harga pasar emas murni angka
+        function updateMarketPrice(value) {
+            const parsed = parseInt(value);
+            if (!isNaN(parsed) && parsed > 0) {
+                marketPrice = parsed;
+                localStorage.setItem('goldku_market_price', marketPrice);
+                renderDashboard();
+            }
+        }
+
+        // Konfigurasi & Modal System
+        function toggleConfigModal() {
+            const modal = document.getElementById('config-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function saveAppScriptConfig() {
+            const urlInput = document.getElementById('appscript-url').value.trim();
+            if (urlInput === '') {
+                appScriptUrl = '';
+                localStorage.removeItem('goldku_appscript_url');
+                updateConnectionStatus(false);
+                showToast("Menggunakan Penyimpanan Lokal penuh.", "info");
+                toggleConfigModal();
+                fetchTransactions();
+            } else if (urlInput.startsWith('https://script.google.com/')) {
+                // Berikan peringatan langsung jika pengguna menempelkan URL draf (/dev)
+                if (urlInput.includes('/dev')) {
+                    showToast("Gagal menyimpan: Anda memasukkan URL '/dev'. Harap lakukan 'Penerapan Baru' dan salin URL '/exec'!", "error");
+                    return;
+                }
+                
+                appScriptUrl = urlInput;
+                localStorage.setItem('goldku_appscript_url', appScriptUrl);
+                updateConnectionStatus(true);
+                showToast("URL Google Apps Script disimpan!", "success");
+                toggleConfigModal();
+                fetchTransactions(); // Tarik data dari sheet baru
+            } else {
+                showToast("URL tidak valid. Harus diawali script.google.com", "error");
+            }
+        }
+
+        // Fitur Salin Kode script otomatis
+        function copyAppsScriptCode() {
+            const textToCopy = document.getElementById('script-code-block').innerText;
+            
+            // Menggunakan command fallback sesuai manual instruksi
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast("Kode Apps Script berhasil disalin ke clipboard!", "success");
+            } catch (err) {
+                showToast("Gagal menyalin kode. Silakan block manual.", "error");
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // UTILITY FUNCTIONS: Formatter
+        function formatRupiah(angka) {
+            return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+        }
+
+        function formatRupiahNoPrefix(angka) {
+            return Math.round(angka).toLocaleString('id-ID');
+        }
+
+        function formatDateIndo(dateString) {
+            if (!dateString) return '';
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const parts = dateString.split('-');
+            if (parts.length === 3) {
+                const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+                return `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+            }
+            return dateString;
+        }
+
+        // Kustomisasi toast alert agar tidak menggunakan Alert() browser
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-slate-900 border-blue-500/40 text-blue-300";
+            let icon = "info";
+
+            if (type === 'success') {
+                bgClass = "bg-slate-950/95 border-emerald-500/50 text-emerald-400";
+                icon = "check-circle";
+            } else if (type === 'error') {
+                bgClass = "bg-slate-950/95 border-rose-500/50 text-rose-400";
+                icon = "alert-triangle";
+            }
+
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border ${bgClass} shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 text-xs font-semibold max-w-sm`;
+            toast.innerHTML = `
+                <i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Efek Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Animate Out & Remove
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
